@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="../EUC.Assignment.Contracts/EUC.Assignment.Contracts.csproj" Id="2c5de754-8e53-40a2-898c-e4b5719c5d16" />
+  <Project Path="../EUC.Assignment.Server/EUC.Assignment.Server.csproj" Id="80b97b66-4c8a-41ba-8c63-0c99fdb73d65" />
+  <Project Path="EUC.Assignment.Web.csproj" />
+</Solution>

@@ -1,0 +1,15 @@
+﻿<FormField TValue="bool"
+           For="For"
+           CssClass="@CssClass">
+    <div class="form-check">
+        <InputCheckbox id="@Id"
+                       class="@CheckboxCssClass"
+                       Value="@Value"
+                       ValueChanged="ValueChanged"
+                       ValueExpression="ValueExpression" />
+        @if (!string.IsNullOrWhiteSpace(Label))
+        {
+            <label class="@LabelCssClass" for="@Id">@Label</label>
+        }
+    </div>
+</FormField>

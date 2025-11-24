@@ -1,0 +1,6 @@
+@EUC.Assignment.Server_HostAddress = http://localhost:5078
+
+GET {{EUC.Assignment.Server_HostAddress}}/contactFormEntry/
+Accept: application/json
+
+###
