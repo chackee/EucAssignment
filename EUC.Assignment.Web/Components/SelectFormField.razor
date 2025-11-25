@@ -1,0 +1,28 @@
+﻿@typeparam TValue
+
+<FormField TValue="TValue"
+           Label="@Label"
+           Id="@Id"
+           For="For"
+           CssClass="@CssClass"
+           LabelCssClass="@LabelCssClass">
+    <InputSelect id="@Id"
+                 class="@SelectCssClass"
+                 Value="@Value"
+                 ValueChanged="ValueChanged"
+                 ValueExpression="ValueExpression">
+
+        @if (ShowPlaceholder)
+        {
+            <option value="">@Placeholder</option>
+        }
+
+        @if (Items is not null && ItemTextSelector is not null)
+        {
+            @foreach (var item in Items)
+            {
+                <option value="@item">@ItemTextSelector(item)</option>
+            }
+        }
+    </InputSelect>
+</FormField>

@@ -1,0 +1,13 @@
+﻿@using System.Linq.Expressions
+@typeparam TValue
+
+<div class="@CssClass">
+    @if (!string.IsNullOrWhiteSpace(Label))
+    {
+        <label class="@LabelCssClass" for="@Id">@Label</label>
+    }
+
+    @ChildContent
+
+    <ValidationMessage For="For" />
+</div>

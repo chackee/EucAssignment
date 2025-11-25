@@ -1,0 +1,15 @@
+[
+  {
+    "Name": "New Profile",
+    "Projects": [
+      {
+        "Path": "..\\EUC.Assignment.Server\\EUC.Assignment.Server.csproj",
+        "Action": "Start"
+      },
+      {
+        "Path": "EUC.Assignment.Web.csproj",
+        "Action": "Start"
+      }
+    ]
+  }
+]

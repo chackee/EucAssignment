@@ -1,0 +1,151 @@
+﻿@page "/registration"
+
+@using EUC.Assignment.Contracts.Enums
+@using EUC.Assignment.Contracts.Resources
+@using EUC.Assignment.Web.Components
+
+<EditForm EditContext="@EditContext" OnValidSubmit="HandleValidSubmitAsync">
+    <DataAnnotationsValidator />
+    <ValidationSummary />
+
+    <div class="d-flex justify-content-center mt-4">
+        <div class="card shadow-sm w-100" style="max-width: 1040px;">
+            <div class="card-body d-flex flex-column gap-3">
+                <h3 class="card-title text-center mb-1">
+                    @SharedResource.RegistrationForm_Title
+                </h3>
+                <hr class="mb-3" />
+
+                <div class="row g-3">
+                    <div class="col-md-6">
+                        <TextFormField Label="@SharedResource.RegistrationForm_FirstName_Label"
+                                       Id="firstName"
+                                       For="@(() => Model.FirstName)"
+                                       @bind-Value="Model.FirstName"
+                                       LabelCssClass="form-label required" />
+                    </div>
+
+                    <div class="col-md-6">
+                        <TextFormField Label="@SharedResource.RegistrationForm_LastName_Label"
+                                       Id="lastName"
+                                       For="@(() => Model.LastName)"
+                                       @bind-Value="Model.LastName"
+                                       LabelCssClass="form-label required" />
+                    </div>
+                </div>
+
+                <div class="row g-3">
+                    <div class="col-md-6">
+                        <TextFormField Label="@SharedResource.RegistrationForm_BirthNumber_Label"
+                                       Id="birthNumber"
+                                       For="@(() => Model.BirthNumber)"
+                                       @bind-Value="Model.BirthNumber"
+                                       @bind-Value:after="OnBirthNumberChanged"
+                                       Disabled="@Model.HasNoBirthNumber"
+                                       LabelCssClass="form-label required" />
+                    </div>
+
+                    <div class="col-md-6 d-flex align-items-end">
+                        <CheckboxFormField Label="@SharedResource.RegistrationForm_HasNoBirthNumber_Label"
+                                           Id="hasNoBirthNumber"
+                                           For="@(() => Model.HasNoBirthNumber)"
+                                           @bind-Value="Model.HasNoBirthNumber"
+                                           @bind-Value:after="OnHasNoBirthNumberChanged" />
+                    </div>
+                </div>
+
+                <div class="row g-3">
+                    <div class="col-md-6">
+                        <DateFormField Label="@SharedResource.RegistrationForm_DateOfBirth_Label"
+                                       Id="dateOfBirth"
+                                       For="@(() => Model.DateOfBirth)"
+                                       @bind-Value="Model.DateOfBirth"
+                                       LabelCssClass="form-label required" />
+                    </div>
+                </div>
+
+                <div class="row g-3">
+                    <div class="col-md-4">
+                        <SelectFormField TValue="GenderType?"
+                                         Label="@SharedResource.RegistrationForm_Gender_Label"
+                                         Id="gender"
+                                         For="@(() => Model.Gender)"
+                                         Items="GenderItems"
+                                         ItemTextSelector="@GetGenderText"
+                                         @bind-Value="Model.Gender"
+                                         Placeholder="@SharedResource.RegistrationForm_SelectGender_Placeholder"
+                                         LabelCssClass="form-label required" />
+                    </div>
+
+                    <div class="col-md-8">
+                        <TextFormField Label="@SharedResource.RegistrationForm_Email_Label"
+                                       Id="email"
+                                       For="@(() => Model.Email)"
+                                       @bind-Value="Model.Email"
+                                       type="email"
+                                       LabelCssClass="form-label required" />
+                    </div>
+                </div>
+
+                <div class="row g-3">
+                    <div class="col-md-6">
+                        <SelectFormField TValue="string"
+                                         Label="@SharedResource.RegistrationForm_Nationality_Label"
+                                         Id="nationality"
+                                         For="@(() => Model.Nationality)"
+                                         Items="NationalityCodes"
+                                         ItemTextSelector="@GetCountryName"
+                                         @bind-Value="Model.Nationality"
+                                         Placeholder="@SharedResource.RegistrationForm_SelectNationality_Placeholder"
+                                         LabelCssClass="form-label required" />
+                    </div>
+                </div>
+
+                <div class="row g-3">
+                    <div class="col">
+                        <div class="d-flex flex-wrap align-items-center gap-3">
+                            <CheckboxFormField Label="@SharedResource.RegistrationForm_GdprConsent_Label"
+                                               Id="gdprConsent"
+                                               For="@(() => Model.HasGdprConsent)"
+                                               @bind-Value="Model.HasGdprConsent"
+                                               CssClass="mb-0"
+                                               LabelCssClass="form-check-label required" />
+                            <small class="form-text text-muted">
+                                <a href="docs/gdpr.pdf"
+                                   target="_blank"
+                                   rel="noopener noreferrer">
+                                    @SharedResource.RegistrationForm_GdprDocument_LinkText
+                                </a>
+                            </small>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row pt-2">
+                    <div class="col d-flex justify-content-center">
+                        <button type="submit"
+                                class="btn btn-primary px-4"
+                                disabled="@IsSubmitting">
+                            @(IsSubmitting ? SharedResource.RegistrationForm_Submitting_Button
+                                           : SharedResource.RegistrationForm_Submit_Button)
+                        </button>
+                    </div>
+                </div>
+
+                @if (!string.IsNullOrEmpty(ErrorMessage))
+                {
+                    <div class="alert alert-danger mt-3 mb-0 text-center">
+                        @ErrorMessage
+                    </div>
+                }
+
+                @if (!string.IsNullOrEmpty(SuccessMessage))
+                {
+                    <div class="alert alert-success mt-3 mb-0 text-center">
+                        @SuccessMessage
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+</EditForm>
