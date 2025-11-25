@@ -4,11 +4,13 @@
     "Projects": [
       {
         "Path": "EUC.Assignment.Server\\EUC.Assignment.Server.csproj",
-        "Action": "Start"
+        "Action": "Start",
+        "DebugTarget": "http"
       },
       {
         "Path": "EUC.Assignment.Web\\EUC.Assignment.Web.csproj",
-        "Action": "Start"
+        "Action": "Start",
+        "DebugTarget": "http"
       }
     ]
   }

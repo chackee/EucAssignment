@@ -116,6 +116,11 @@ public partial class RegistrationForm : ComponentBase
 
     protected void OnHasNoBirthNumberChanged()
     {
+        if (Model.HasNoBirthNumber)
+        {
+            Model.BirthNumber = null;
+        }
+
         var fiBirthNumber = FieldIdentifier.Create(() => Model.BirthNumber);
         EditContext.NotifyFieldChanged(fiBirthNumber);
     }

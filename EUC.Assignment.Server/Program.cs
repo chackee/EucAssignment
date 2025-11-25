@@ -1,4 +1,4 @@
-using EUC.Assignment.Server.Extensions;
+﻿using EUC.Assignment.Server.Extensions;
 using EUC.Assignment.Server.Mapper;
 using EUC.Assignment.Server.Storage;
 using Microsoft.AspNetCore.Diagnostics;
@@ -25,11 +25,8 @@ builder.Services.AddCors(options =>
     });
 });
 
-
 builder.Services.AddControllers();
 builder.Services.AddOpenApi();
-
-Console.WriteLine($"### ENVIRONMENT: {builder.Environment.EnvironmentName} ###");
 
 if (builder.Environment.IsEnvironment("Test"))
 {
@@ -42,7 +39,6 @@ else
     var connectionString = builder.Configuration.GetConnectionString("EucDatabase");
     builder.Services.AddDatabase(connectionString);
 }
-
 
 builder.Services.AddSerilog();
 builder.Services.RegisterServices();

@@ -15,9 +15,10 @@ public class Program
         builder.RootComponents.Add<App>("#app");
         builder.RootComponents.Add<HeadOutlet>("head::after");
 
+        var baseUrl = builder.Configuration.GetValue<string>("BaseApiUrl") ?? throw new InvalidOperationException("BaseApiUrl configuration is missing.");
         builder.Services.AddHttpClient<IContactFormApiClient, ContactFormApiClient>(client =>
         {
-            client.BaseAddress = new Uri("http://localhost:5078/");
+            client.BaseAddress = new Uri(baseUrl);
         });
 
         builder.Services.AddScoped<IBirthNumberParser, BirthNumberParser>();
