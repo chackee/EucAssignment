@@ -13,7 +13,7 @@ public class ContactFormApiClient(
 
         if (response.StatusCode == HttpStatusCode.NoContent)
         {
-            return null;
+            return Array.Empty<byte>();
         }
 
         if (response.IsSuccessStatusCode)

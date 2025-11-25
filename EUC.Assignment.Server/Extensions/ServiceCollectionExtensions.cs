@@ -28,9 +28,7 @@ public static class ServiceCollectionExtensions
 
     public static void AddSerilog(this IServiceCollection services)
     {
-
-
-        /*var currentDateTime = DateTime.Now;
+        var currentDateTime = DateTime.Now;
         var logDirectory = Path.Combine(AppContext.BaseDirectory, "Logs");
         Directory.CreateDirectory(logDirectory);
         var logFilePath = Path.Combine(logDirectory, $"log-{currentDateTime:yyyyMMdd_HHmmss}.log");
@@ -48,6 +46,6 @@ public static class ServiceCollectionExtensions
             builder.SetMinimumLevel(LogLevel.Information);
         });
 
-        services.AddSingleton(Log.Logger);*/
+        services.AddSingleton(Log.Logger);
     }
 }

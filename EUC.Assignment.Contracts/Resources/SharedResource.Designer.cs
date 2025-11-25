@@ -295,7 +295,7 @@ namespace EUC.Assignment.Contracts.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Form was saved succesfully.
+        ///   Looks up a localized string similar to Form was saved successfully.
         /// </summary>
         public static string RegistrationForm_SuccessMessage {
             get {
