@@ -117,61 +117,88 @@
   <resheader name="writer">
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
+  <data name="ContactForm_BirthNumber_Required" xml:space="preserve">
+    <value>Rodné číslo je povinné pole.</value>
+  </data>
+  <data name="ContactForm_DateOfBirth_Required" xml:space="preserve">
+    <value>Datum narození je povinné pole.</value>
+  </data>
+  <data name="ContactForm_Email_Required" xml:space="preserve">
+    <value>Email je povinné pole.</value>
+  </data>
+  <data name="ContactForm_Email_TypeValidation" xml:space="preserve">
+    <value>Pole Email není ve správném formátu.</value>
+  </data>
+  <data name="ContactForm_FirstName_Required" xml:space="preserve">
+    <value>Křestní jméno je povinné pole.</value>
+  </data>
+  <data name="ContactForm_Gdpr_Required" xml:space="preserve">
+    <value>Musíte souhlasit se zpracováním osobních údajů.</value>
+  </data>
+  <data name="ContactForm_Gender_Required" xml:space="preserve">
+    <value>Pohlaví je povinné pole.</value>
+  </data>
+  <data name="ContactForm_LastName_Required" xml:space="preserve">
+    <value>Příjmení je povinné pole.</value>
+  </data>
+  <data name="ContactForm_Nationality_Required" xml:space="preserve">
+    <value>Národnost je povinné pole.</value>
+  </data>
   <data name="RegistrationForm_BirthNumber_Label" xml:space="preserve">
-    <value>Birth number</value>
+    <value>Rodné číslo</value>
   </data>
   <data name="RegistrationForm_DateOfBirth_Label" xml:space="preserve">
-    <value>Date of birth</value>
+    <value>Datum narození</value>
   </data>
   <data name="RegistrationForm_Email_Label" xml:space="preserve">
     <value>Email</value>
   </data>
   <data name="RegistrationForm_ErrorMessage" xml:space="preserve">
-    <value>An unexpected error occurred while submitting the form</value>
+    <value>Vyskytla se chyba při ukládání formuláře</value>
   </data>
   <data name="RegistrationForm_FirstName_Label" xml:space="preserve">
-    <value>First name</value>
+    <value>Křestní jméno</value>
   </data>
   <data name="RegistrationForm_GdprConsent_Label" xml:space="preserve">
-    <value>GDPR Consent</value>
+    <value>Souhlas s GDPR</value>
   </data>
   <data name="RegistrationForm_GdprDocument_LinkText" xml:space="preserve">
-    <value>View GDPR  rules</value>
+    <value>Zobrazit GDPR pravidla</value>
   </data>
   <data name="RegistrationForm_Gender_Female" xml:space="preserve">
-    <value>Female</value>
+    <value>Žena</value>
   </data>
   <data name="RegistrationForm_Gender_Label" xml:space="preserve">
-    <value>Gender</value>
+    <value>Pohlaví</value>
   </data>
   <data name="RegistrationForm_Gender_Male" xml:space="preserve">
-    <value>Male</value>
+    <value>Muž</value>
   </data>
   <data name="RegistrationForm_HasNoBirthNumber_Label" xml:space="preserve">
-    <value>I don't have a birth number</value>
+    <value>Nemám rodné číslo</value>
   </data>
   <data name="RegistrationForm_LastName_Label" xml:space="preserve">
-    <value>Last name</value>
+    <value>Příjmení</value>
   </data>
   <data name="RegistrationForm_Nationality_Label" xml:space="preserve">
-    <value>Nationality</value>
+    <value>Státní příslušenství</value>
   </data>
   <data name="RegistrationForm_SelectGender_Placeholder" xml:space="preserve">
-    <value>Select gender..</value>
+    <value>Vybrat pohlaví..</value>
   </data>
   <data name="RegistrationForm_SelectNationality_Placeholder" xml:space="preserve">
-    <value>Select option..</value>
+    <value>Vybrat možnost..</value>
   </data>
   <data name="RegistrationForm_Submitting_Button" xml:space="preserve">
-    <value>Submitting...</value>
+    <value>Odesílám...</value>
   </data>
   <data name="RegistrationForm_Submit_Button" xml:space="preserve">
-    <value>Submit</value>
+    <value>Odeslat</value>
   </data>
   <data name="RegistrationForm_SuccessMessage" xml:space="preserve">
-    <value>Form was saved successfully</value>
+    <value>Formulář úspěšně uložen</value>
   </data>
   <data name="RegistrationForm_Title" xml:space="preserve">
-    <value>Online entry form</value>
+    <value>Online vstupní dotazník</value>
   </data>
 </root>

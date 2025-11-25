@@ -1,8 +1,11 @@
 using EUC.Assignment.Server.Extensions;
 using EUC.Assignment.Server.Mapper;
+using EUC.Assignment.Server.Storage;
 using Microsoft.AspNetCore.Diagnostics;
+using Microsoft.AspNetCore.Localization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
+using System.Globalization;
 using System.Net;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -26,8 +29,20 @@ builder.Services.AddCors(options =>
 builder.Services.AddControllers();
 builder.Services.AddOpenApi();
 
-var connectionString = builder.Configuration.GetConnectionString("EucDatabase");
-builder.Services.AddDatabase(connectionString);
+Console.WriteLine($"### ENVIRONMENT: {builder.Environment.EnvironmentName} ###");
+
+if (builder.Environment.IsEnvironment("Test"))
+{
+    builder.Services.AddDbContext<EucDbContext
+        >(options =>
+        options.UseInMemoryDatabase("EucAssignmentTests"));
+}
+else
+{
+    var connectionString = builder.Configuration.GetConnectionString("EucDatabase");
+    builder.Services.AddDatabase(connectionString);
+}
+
 
 builder.Services.AddSerilog();
 builder.Services.RegisterServices();
@@ -43,6 +58,19 @@ if (app.Environment.IsDevelopment())
 {
     app.MapOpenApi();
 }
+
+var supportedCultures = new[]
+{
+    new CultureInfo("en-US"),
+    new CultureInfo("cs-CZ")
+};
+
+app.UseRequestLocalization(new RequestLocalizationOptions
+{
+    DefaultRequestCulture = new RequestCulture("en-US"),
+    SupportedCultures = supportedCultures,
+    SupportedUICultures = supportedCultures
+});
 
 app.UseHttpsRedirection();
 

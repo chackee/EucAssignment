@@ -1,4 +1,4 @@
-﻿using EUC.Assignment.Web.Resources;
+﻿using EUC.Assignment.Contracts.Resources;
 using Microsoft.AspNetCore.Components;
 using Microsoft.JSInterop;
 using System.Globalization;
@@ -21,7 +21,7 @@ public partial class LanguageSwitcher : ComponentBase
         var culture = new CultureInfo(cultureName);
         CultureInfo.DefaultThreadCurrentCulture = culture;
         CultureInfo.DefaultThreadCurrentUICulture = culture;
-        Resource.Culture = culture;
+        SharedResource.Culture = culture;
 
         await JS.InvokeVoidAsync("localStorage.setItem", "culture", cultureName);
 

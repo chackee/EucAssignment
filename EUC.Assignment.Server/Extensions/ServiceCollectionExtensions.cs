@@ -18,13 +18,12 @@ public static class ServiceCollectionExtensions
         {
             options.UseSqlServer(connectionString);
         });
-
-        services.AddScoped<IContactFormRepository, ContactFormRepository>();
     }
 
     public static void RegisterServices(this IServiceCollection services)
     {
         services.AddScoped<IContactFormService, ContactFormService>();
+        services.AddScoped<IContactFormRepository, ContactFormRepository>();
     }
 
     public static void AddSerilog(this IServiceCollection services)

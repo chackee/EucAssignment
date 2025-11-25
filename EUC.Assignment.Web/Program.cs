@@ -1,3 +1,4 @@
+using EUC.Assignment.Contracts.Resources;
 using EUC.Assignment.Web.Services;
 using Microsoft.AspNetCore.Components.Web;
 using Microsoft.AspNetCore.Components.WebAssembly.Hosting;
@@ -28,20 +29,29 @@ public class Program
 
         var js = app.Services.GetRequiredService<IJSRuntime>();
         var storedCulture = await js.InvokeAsync<string>("localStorage.getItem", "culture");
+        var supportedCultures = new[] { "en-US", "cs-CZ" };
 
         CultureInfo culture;
-        if (!string.IsNullOrWhiteSpace(storedCulture))
+        try
         {
-            culture = new CultureInfo(storedCulture);
+            if (!string.IsNullOrWhiteSpace(storedCulture) &&
+                supportedCultures.Contains(storedCulture, StringComparer.OrdinalIgnoreCase))
+            {
+                culture = new CultureInfo(storedCulture);
+            }
+            else
+            {
+                culture = new CultureInfo("en-US");
+            }
         }
-        else
+        catch (CultureNotFoundException)
         {
             culture = new CultureInfo("en-US");
         }
 
         CultureInfo.DefaultThreadCurrentCulture = culture;
         CultureInfo.DefaultThreadCurrentUICulture = culture;
-        EUC.Assignment.Web.Resources.Resource.Culture = culture;
+        SharedResource.Culture = culture;
 
         await app.RunAsync();
     }

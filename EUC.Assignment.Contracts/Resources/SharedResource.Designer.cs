@@ -8,7 +8,7 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-namespace EUC.Assignment.Web.Resources {
+namespace EUC.Assignment.Contracts.Resources {
     using System;
     
     
@@ -22,14 +22,14 @@ namespace EUC.Assignment.Web.Resources {
     [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Resources.Tools.StronglyTypedResourceBuilder", "18.0.0.0")]
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
     [global::System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
-    public class Resource {
+    public class SharedResource {
         
         private static global::System.Resources.ResourceManager resourceMan;
         
         private static global::System.Globalization.CultureInfo resourceCulture;
         
         [global::System.Diagnostics.CodeAnalysis.SuppressMessageAttribute("Microsoft.Performance", "CA1811:AvoidUncalledPrivateCode")]
-        internal Resource() {
+        internal SharedResource() {
         }
         
         /// <summary>
@@ -39,7 +39,7 @@ namespace EUC.Assignment.Web.Resources {
         public static global::System.Resources.ResourceManager ResourceManager {
             get {
                 if (object.ReferenceEquals(resourceMan, null)) {
-                    global::System.Resources.ResourceManager temp = new global::System.Resources.ResourceManager("EUC.Assignment.Web.Resources.Resource", typeof(Resource).Assembly);
+                    global::System.Resources.ResourceManager temp = new global::System.Resources.ResourceManager("EUC.Assignment.Contracts.Resources.SharedResource", typeof(SharedResource).Assembly);
                     resourceMan = temp;
                 }
                 return resourceMan;
@@ -57,6 +57,87 @@ namespace EUC.Assignment.Web.Resources {
             }
             set {
                 resourceCulture = value;
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The BirthNumber field is required..
+        /// </summary>
+        public static string ContactForm_BirthNumber_Required {
+            get {
+                return ResourceManager.GetString("ContactForm_BirthNumber_Required", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The DateOfBirth field is required..
+        /// </summary>
+        public static string ContactForm_DateOfBirth_Required {
+            get {
+                return ResourceManager.GetString("ContactForm_DateOfBirth_Required", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The Email field is required..
+        /// </summary>
+        public static string ContactForm_Email_Required {
+            get {
+                return ResourceManager.GetString("ContactForm_Email_Required", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The Email field is not a valid e-mail address..
+        /// </summary>
+        public static string ContactForm_Email_TypeValidation {
+            get {
+                return ResourceManager.GetString("ContactForm_Email_TypeValidation", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The FirstName field is required..
+        /// </summary>
+        public static string ContactForm_FirstName_Required {
+            get {
+                return ResourceManager.GetString("ContactForm_FirstName_Required", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to You have to agree with GDPR consent..
+        /// </summary>
+        public static string ContactForm_Gdpr_Required {
+            get {
+                return ResourceManager.GetString("ContactForm_Gdpr_Required", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The Gender field is required..
+        /// </summary>
+        public static string ContactForm_Gender_Required {
+            get {
+                return ResourceManager.GetString("ContactForm_Gender_Required", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The LastName field is required..
+        /// </summary>
+        public static string ContactForm_LastName_Required {
+            get {
+                return ResourceManager.GetString("ContactForm_LastName_Required", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The Nationality field is required..
+        /// </summary>
+        public static string ContactForm_Nationality_Required {
+            get {
+                return ResourceManager.GetString("ContactForm_Nationality_Required", resourceCulture);
             }
         }
         
@@ -115,7 +196,7 @@ namespace EUC.Assignment.Web.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to View GDPR  rules.
+        ///   Looks up a localized string similar to View GDPR rules.
         /// </summary>
         public static string RegistrationForm_GdprDocument_LinkText {
             get {
@@ -214,7 +295,7 @@ namespace EUC.Assignment.Web.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Form was saved successfully.
+        ///   Looks up a localized string similar to Form was saved succesfully.
         /// </summary>
         public static string RegistrationForm_SuccessMessage {
             get {
